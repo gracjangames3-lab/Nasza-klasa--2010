@@ -1,1 +1,138 @@
-
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>nasza-klasa.pl - miejsce spotkań (2010)</title>
+<style>
+  * { box-sizing: border-box; font-family: Tahoma, Verdana, Arial, sans-serif; }
+  body { margin: 0; padding: 0; background: linear-gradient(to bottom, #8ec049, #b5dc78); font-size: 11px; color: #333; }
+  a { color: #1b5790; text-decoration: none; cursor: pointer; }
+  a:hover { text-decoration: underline; }
+  .top-header { background: linear-gradient(to bottom, #1e5799 0%, #2989d8 50%, #207cca 100%); border-bottom: 2px solid #133b6b; color: #fff; padding: 6px 10px; }
+  .header-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .logo { font-size: 24px; font-weight: bold; letter-spacing: -1px; }
+  .logo span.nasza { color: #ffd800; }
+  .logo span.klasa { color: #ffffff; }
+  .logo small { display: block; font-size: 9px; font-weight: normal; color: #cce4ff; letter-spacing: 1px; margin-top: -4px; }
+  .top-icons { display: flex; gap: 10px; text-align: center; }
+  .top-icon-btn { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.25); border-radius: 4px; padding: 4px 8px; color: #fff; cursor: pointer; font-size: 11px; }
+  .top-icon-btn span { display: block; font-size: 16px; }
+  .search-box { display: flex; gap: 4px; }
+  .search-box input { padding: 4px 6px; border: 1px solid #133b6b; border-radius: 2px; font-size: 11px; width: 150px; }
+  .btn-green { background: linear-gradient(to bottom, #9dd53a 0%, #80c217 100%); border: 1px solid #5c8e0c; color: #fff; font-weight: bold; padding: 4px 10px; border-radius: 3px; cursor: pointer; }
+  .btn-blue { background: linear-gradient(to bottom, #4b8df8 0%, #2a65c9 100%); border: 1px solid #1d4b9c; color: #fff; font-weight: bold; padding: 4px 10px; border-radius: 3px; cursor: pointer; }
+  .sub-nav { background: #eef4fa; border-bottom: 1px solid #b8cde0; padding: 5px 10px; }
+  .sub-nav-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; font-weight: bold; }
+  .sub-nav a { color: #1e5799; padding: 2px 6px; border-radius: 3px; }
+  .sub-nav a.active { background: #2989d8; color: #fff; }
+  .container { max-width: 960px; margin: 8px auto; background: #ffffff; border: 1px solid #7aa63c; padding: 8px; display: grid; grid-template-columns: 190px 1fr 200px; gap: 8px; }
+  .nk-box { border: 1px solid #c5d6e6; background: #fff; margin-bottom: 8px; border-radius: 3px; }
+  .nk-box-header { background: linear-gradient(to bottom, #4a89c8 0%, #2c68a8 100%); color: #fff; font-weight: bold; padding: 5px 8px; font-size: 11px; display: flex; justify-content: space-between; }
+  .nk-box-header.light { background: linear-gradient(to bottom, #f5f8fb 0%, #e1ebf4 100%); color: #1e5799; border-bottom: 1px solid #c5d6e6; }
+  .nk-box-body { padding: 8px; }
+  .photos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; text-align: center; }
+  .photo-card { border: 1px solid #ddd; padding: 4px; background: #fafafa; }
+  .photo-placeholder { width: 100%; height: 70px; background: #d9e6f2; display: flex; align-items: center; justify-content: center; font-size: 26px; margin-bottom: 4px; }
+  .fajne-btn { margin-top: 4px; background: #eef4fa; border: 1px solid #9ebcd9; color: #1e5799; font-size: 10px; padding: 2px 6px; border-radius: 2px; cursor: pointer; }
+  .sledzik-form { background: #f0f5fa; padding: 8px; border: 1px solid #d0dfed; margin-bottom: 8px; }
+  .sledzik-input-row { display: flex; gap: 6px; }
+  .sledzik-input-row input { flex: 1; padding: 6px; border: 1px solid #9ebcd9; font-size: 11px; }
+  .sledzik-post { border-bottom: 1px solid #e5eef5; padding: 8px 0; display: flex; gap: 8px; }
+  .avatar-small { width: 38px; height: 38px; background: #2989d8; color: #fff; display: flex; align-items: center; justify-content: center; font-weight: bold; border: 1px solid #133b6b; flex-shrink: 0; }
+  .list-item { padding: 4px 0; border-bottom: 1px dotted #e0e0e0; display: flex; justify-content: space-between; align-items: center; }
+  .status-dot { color: #6ab023; font-weight: bold; margin-right: 4px; }
+  .game-area { display: none; background: #f7fbee; border: 2px solid #8ec049; padding: 12px; text-align: center; }
+  .farm-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; max-width: 260px; margin: 10px auto; }
+  .farm-plot { height: 65px; background: #8b5a2b; border: 2px solid #5c3a18; border-radius: 4px; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; }
+  @media (max-width: 768px) {
+    .container { grid-template-columns: 1fr; margin: 0; border: none; }
+    .photos-grid { grid-template-columns: repeat(2, 1fr); }
+    .search-box input { width: 110px; }
+  }
+</style>
+</head>
+<body>
+  <div class="top-header">
+    <div class="header-inner">
+      <div class="logo"><span class="nasza">nasza</span><span class="klasa">klasa</span><small>MIEJSCE SPOTKAŃ</small></div>
+      <div class="top-icons">
+        <div class="top-icon-btn" onclick="alert('Masz 3 nowe wiadomości w Poczcie NK!')"><span>✉️</span>Poczta (3)</div>
+        <div class="top-icon-btn" onclick="alert('Ktoś kliknął Fajne pod Twoim zdjęciem!')"><span>📋</span>Powiadomienia</div>
+        <div class="top-icon-btn" onclick="showTab('main')"><span>🐟</span>Śledzik</div>
+        <div class="top-icon-btn" onclick="showTab('games')"><span>🚜</span>Gry NK</div>
+      </div>
+      <div class="search-box">
+        <input type="text" placeholder="Szukaj w Naszej Klasie...">
+        <button class="btn-green" onclick="alert('Wyszukiwanie znajomych...')">Szukaj</button>
+      </div>
+    </div>
+  </div>
+  <div class="sub-nav">
+    <div class="sub-nav-inner">
+      <a class="active" onclick="showTab('main')">Start</a>
+      <a onclick="showTab('main')">Profil</a>
+      <a onclick="showTab('main')">Znajomi (142)</a>
+      <a onclick="showTab('main')">Szkoły</a>
+      <a onclick="showTab('games')">🎮 Gry (Wiejskie Życie)</a>
+      <a onclick="buyGift()">🎁 Wyślij Prezent</a>
+    </div>
+  </div>
+  <div class="container">
+    <div>
+      <div class="nk-box">
+        <div class="nk-box-header"><span>Poczta</span><span>zwiń</span></div>
+        <div class="nk-box-body">
+          <div class="list-item"><a onclick="alert('Nowa wiadomość')">✉️ Napisz wiadomość</a></div>
+          <div class="list-item"><a onclick="alert('Skrzynka odbiorcza')">📥 <b>Skrzynka odbiorcza (3)</b></a></div>
+          <div class="list-item"><a onclick="alert('Archiwum')">📁 Archiwum rozmów</a></div>
+        </div>
+      </div>
+      <div class="nk-box">
+        <div class="nk-box-header"><span>Twoje fora</span></div>
+        <div class="nk-box-body">
+          <div class="list-item">💬 Klasa III B (2007-2010)</div>
+          <div class="list-item">💬 Gadu-Gadu i opisy</div>
+        </div>
+      </div>
+      <div class="nk-box">
+        <div class="nk-box-header"><span>Aktywni znajomi</span></div>
+        <div class="nk-box-body">
+          <div class="list-item"><span><span class="status-dot">●</span><b>Agnieszka Kowalska</b><br><small style="color:#777">Pozdrawiam :-)</small></span></div>
+          <div class="list-item"><span><span class="status-dot">●</span><b>Ania Kowalska</b><br><small style="color:#777">Sylwester był super!</small></span></div>
+          <div class="list-item"><span><span class="status-dot">●</span><b>Bartek Nowak</b><br><small style="color:#777">Z/w na obiad</small></span></div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div id="games-section" class="game-area">
+        <h3 style="margin-top:0; color:#4b7a14;">🚜 Mini-Gra: Wiejskie Życie (Zarabiaj Eurogąbki!)</h3>
+        <p>Kliknij pole, aby posadzić marchewkę, a potem zbierz plony za <b>+15 Eurogąbek</b>!</p>
+        <div class="farm-grid" id="farm-grid"></div>
+        <button class="btn-blue" onclick="showTab('main')">⬅ Wróć do Śledzika</button>
+      </div>
+      <div id="main-section">
+        <div class="nk-box">
+          <div class="nk-box-header light"><span>Zdjęcia dodane ostatnio przez Twoich znajomych</span><a onclick="alert('Dodawanie zdjęcia...')">+ Dodaj zdjęcie</a></div>
+          <div class="nk-box-body">
+            <div class="photos-grid">
+              <div class="photo-card"><div class="photo-placeholder">😎</div><b>Marta Nowak</b><br><small>dzisiaj 07:21</small><br><button class="fajne-btn" onclick="likePhoto(this)">👍 Fajne! (<span>14</span>)</button></div>
+              <div class="photo-card"><div class="photo-placeholder">🏖️</div><b>Jan Nowak</b><br><small>dzisiaj 00:55</small><br><button class="fajne-btn" onclick="likePhoto(this)">👍 Fajne! (<span>8</span>)</button></div>
+              <div class="photo-card"><div class="photo-placeholder">✌️</div><b>Beata K.</b><br><small>wczoraj 23:18</small><br><button class="fajne-btn" onclick="likePhoto(this)">👍 Fajne! (<span>29</span>)</button></div>
+              <div class="photo-card"><div class="photo-placeholder">🎸</div><b>Artur K.</b><br><small>wczoraj 21:22</small><br><button class="fajne-btn" onclick="likePhoto(this)">👍 Fajne! (<span>11</span>)</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="nk-box">
+          <div class="nk-box-header light"><span>🐟 Śledzik</span><span>zwiń</span></div>
+          <div class="nk-box-body">
+            <div class="sledzik-form">
+              <div class="sledzik-input-row">
+                <input type="text" id="sledzik-input" maxlength="250" placeholder="Napisz co teraz robisz, o czym myślisz...">
+                <button class="btn-blue" onclick="addSledzik()">Wyślij</button>
+              </div>
+              <div style="text-align:right; color:#777; font-size:10px; margin-top:3px;">Limit: 250 znaków (+5 EGB za wpis)</div>
+            </div>
+            <div id="sledzik-feed">
+              <div class="sledzik-post">
+              

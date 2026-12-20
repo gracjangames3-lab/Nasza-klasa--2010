@@ -26,7 +26,6 @@
   .sub-nav { background: #eef4fa; border-bottom: 1px solid #b8cde0; padding: 5px 10px; }
   .sub-nav-inner { max-width: 960px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 12px; font-weight: bold; }
   .sub-nav a { color: #1e5799; padding: 2px 6px; border-radius: 3px; }
-  .sub-nav a.active { background: #2989d8; color: #fff; }
   .container { max-width: 960px; margin: 8px auto; background: #ffffff; border: 1px solid #7aa63c; padding: 8px; display: grid; grid-template-columns: 190px 1fr 200px; gap: 8px; }
   .auth-box { max-width: 400px; margin: 30px auto; background: #fff; border: 2px solid #2989d8; border-radius: 4px; padding: 15px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); }
   .auth-box h2 { margin: 0 0 10px; color: #1e5799; font-size: 16px; border-bottom: 1px solid #c5d6e6; padding-bottom: 6px; }
@@ -52,7 +51,6 @@
 </style>
 </head>
 <body>
-
   <div class="top-header">
     <div class="header-inner">
       <div class="logo"><span class="nasza">nasza</span><span class="klasa">klasa</span><small>MIEJSCE SPOTKAŃ (2010)</small></div>
@@ -69,7 +67,6 @@
     </div>
   </div>
 
-  <!-- EKRAN LOGOWANIA / REJESTRACJI -->
   <div id="auth-screen" class="auth-box">
     <h2>Witaj w Naszej Klasie (2010)!</h2>
     <p style="color:#555;">Zaloguj się lub załóż darmowe konto, aby pisać na Śledziku i dodawać znajomych.</p>
@@ -84,7 +81,6 @@
     <p id="auth-msg" style="color:#c0392b; margin-top:10px; font-weight:bold;"></p>
   </div>
 
-  <!-- PORTAL PO ZALOGOWANIU -->
   <div id="app-screen" style="display:none;">
     <div class="sub-nav">
       <div class="sub-nav-inner">
@@ -94,15 +90,11 @@
         <a onclick="buyGift()">🎁 Wyślij Prezent (30 EGB)</a>
       </div>
     </div>
-
     <div class="container">
-      <!-- LEWA KOLUMNA -->
       <div>
         <div class="nk-box">
           <div class="nk-box-header"><span>Twoi znajomi</span><span id="friends-count">0</span></div>
-          <div class="nk-box-body" id="friends-list">
-            <div style="color:#777;">Brak znajomych. Kliknij „Szukaj i Dodaj Znajomych”!</div>
-          </div>
+          <div class="nk-box-body" id="friends-list">Brak znajomych. Kliknij Szukaj i Dodaj Znajomych!</div>
         </div>
         <div class="nk-box">
           <div class="nk-box-header"><span>Twoje fora</span></div>
@@ -112,49 +104,230 @@
           </div>
         </div>
       </div>
-
-      <!-- ŚRODKOWA KOLUMNA -->
       <div>
-        <!-- ZAKŁADKA ZNAJOMI -->
         <div id="friends-section" class="friends-area">
           <h3 style="margin-top:0; color:#1e5799;">👥 Wyszukiwarka Użytkowników NK</h3>
           <div class="sledzik-input-row" style="margin-bottom:10px;">
-            <input type="text" id="search-user-input" placeholder="Wpisz nick kolegi (lub zostaw puste i kliknij Szukaj)...">
+            <input type="text" id="search-user-input" placeholder="Wpisz nick kolegi...">
             <button class="btn-green" onclick="searchUsers()">Szukaj</button>
           </div>
           <div id="search-results"></div>
           <button class="btn-blue" style="margin-top:10px;" onclick="showTab('main')">⬅ Wróć do Śledzika</button>
         </div>
-
-        <!-- ZAKŁADKA GRY -->
         <div id="games-section" class="game-area" style="text-align:center;">
-          <h3 style="margin-top:0; color:#4b7a14;">🚜 Mini-Gra: Wiejskie Życie (Zarabiaj Eurogąbki!)</h3>
+          <h3 style="margin-top:0; color:#4b7a14;">🚜 Mini-Gra: Wiejskie Życie</h3>
           <p>Kliknij pole, aby posadzić marchewkę, a potem zbierz plony za <b>+15 Eurogąbek</b>!</p>
           <div class="farm-grid" id="farm-grid"></div>
           <button class="btn-blue" onclick="showTab('main')">⬅ Wróć do Śledzika</button>
         </div>
-
-        <!-- ZAKŁADKA GŁÓWNA (ŚLEDZIK) -->
         <div id="main-section">
           <div class="nk-box">
-            <div class="nk-box-header light"><span>🐟 Śledzik (Wspólna tablica na żywo)</span><a onclick="loadSledzik()">🔄 Odśwież</a></div>
+            <div class="nk-box-header light"><span>🐟 Śledzik (Wspólna tablica)</span><a onclick="loadSledzik()">🔄 Odśwież</a></div>
             <div class="nk-box-body">
               <div class="sledzik-form">
                 <div class="sledzik-input-row">
-                  <input type="text" id="sledzik-input" maxlength="250" placeholder="Napisz co teraz robisz, o czym myślisz...">
+                  <input type="text" id="sledzik-input" maxlength="250" placeholder="Napisz co teraz robisz...">
                   <button class="btn-blue" onclick="addSledzik()">Wyślij</button>
                 </div>
-                <div style="text-align:right; color:#777; font-size:10px; margin-top:3px;">Limit: 250 znaków (+5 EGB za wpis)</div>
               </div>
               <div id="sledzik-feed">Ładowanie wpisów...</div>
             </div>
           </div>
         </div>
       </div>
-
-      <!-- PRAWA KOLUMNA -->
       <div>
         <div class="nk-box">
           <div class="nk-box-header"><span>Twój profil</span></div>
           <div class="nk-box-body" style="text-align:center;">
-          
+            <div style="width:90px; height:100px; background:#d9e6f2; border:2px solid #2989d8; margin:0 auto 5px; display:flex; align-items:center; justify-content:center; font-size:40px;">🧑</div>
+            <b id="profile-username">Użytkownik</b><br><span style="color:#666;">Polska • Rocznik 2010</span>
+            <hr style="border:0; border-top:1px solid #eee; margin:8px 0;">
+            <div style="text-align:left;">
+              <div class="list-item"><a onclick="showTab('friends')">➕ Dodaj znajomego</a></div>
+              <div class="list-item"><a onclick="showTab('games')">🚜 Zagraj i zdobądź EGB</a></div>
+            </div>
+          </div>
+        </div>
+        <div class="nk-box">
+          <div class="nk-box-header"><span>Usługi</span></div>
+          <div class="nk-box-body">
+            <div class="list-item"><span>🧽 <b>Eurogąbki</b></span><b style="color:#1e5799; font-size:13px;" id="egb-count">873</b></div>
+            <div class="list-item"><a onclick="updateEgb(50)">➕ Doładuj +50 EGB</a></div>
+            <div class="list-item"><a onclick="buyGift()">🎁 Wyślij Prezent (30 EGB)</a></div>
+            <div class="list-item"><a onclick="showTab('games')">🎮 Gry i aplikacje</a></div>
+          </div>
+        </div>
+        <div class="nk-box">
+          <div class="nk-box-header"><span>Moje prezenty</span></div>
+          <div class="nk-box-body" style="text-align:center;" id="gifts-box">
+            <span style="font-size:28px;">🍏</span><span style="font-size:28px;">❤️</span><span style="font-size:28px;">🍺</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+  const SUPABASE_URL = 'https://supabase.co';
+  const SUPABASE_KEY = 'sb_publishable_R4KWoJLGap8Q9XaY6OM3gQ_CtNMuSUy';
+  const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  let currentUser = null;
+  let currentProfile = null;
+
+  function nickToEmail(nick) {
+    return nick.toLowerCase().replace(/[^a-z0-9]/g, '') + String.fromCharCode(64) + 'nk2010.pl';
+  }
+
+  async function handleRegister() {
+    const nick = document.getElementById('auth-nick').value.trim();
+    const pass = document.getElementById('auth-pass').value;
+    const msg = document.getElementById('auth-msg');
+    if (nick.length < 3 || pass.length < 6) {
+      msg.innerText = 'Nick musi mieć min. 3 znaki, a hasło min. 6 znaków!';
+      return;
+    }
+    msg.style.color = '#1e5799';
+    msg.innerText = 'Zakładanie konta...';
+    const { data, error } = await db.auth.signUp({ email: nickToEmail(nick), password: pass });
+    if (error) { msg.style.color = '#c0392b'; msg.innerText = 'Błąd: ' + error.message; return; }
+    if (data.user) {
+      await db.from('profiles').insert([{ id: data.user.id, username: nick, egb: 873 }]);
+      initApp(data.user);
+    }
+  }
+
+  async function handleLogin() {
+    const nick = document.getElementById('auth-nick').value.trim();
+    const pass = document.getElementById('auth-pass').value;
+    const msg = document.getElementById('auth-msg');
+    msg.style.color = '#1e5799';
+    msg.innerText = 'Logowanie...';
+    const { data, error } = await db.auth.signInWithPassword({ email: nickToEmail(nick), password: pass });
+    if (error) { msg.style.color = '#c0392b'; msg.innerText = 'Zły nick lub hasło!'; return; }
+    initApp(data.user);
+  }
+
+  async function logout() {
+    await db.auth.signOut();
+    location.reload();
+  }
+
+  async function initApp(user) {
+    currentUser = user;
+    const { data } = await db.from('profiles').select('*').eq('id', user.id).single();
+    currentProfile = data || { username: user.email.split(String.fromCharCode(64))[0], egb: 873 };
+    document.getElementById('auth-screen').style.display = 'none';
+    document.getElementById('app-screen').style.display = 'block';
+    document.getElementById('nav-icons').style.display = 'flex';
+    document.getElementById('nav-search').style.display = 'flex';
+    document.getElementById('profile-username').innerText = currentProfile.username;
+    document.getElementById('egb-count').innerText = currentProfile.egb;
+    loadSledzik();
+    loadFriends();
+  }
+
+  async function updateEgb(amount) {
+    if (!currentProfile) return;
+    currentProfile.egb += amount;
+    document.getElementById('egb-count').innerText = currentProfile.egb;
+    await db.from('profiles').update({ egb: currentProfile.egb }).eq('id', currentUser.id);
+  }
+
+  async function loadSledzik() {
+    const { data } = await db.from('sledzik').select('*').order('created_at', { ascending: false }).limit(25);
+    const feed = document.getElementById('sledzik-feed');
+    if (!data || data.length === 0) {
+      feed.innerHTML = 'Brak wpisów na Śledziku. Napisz pierwszy!';
+      return;
+    }
+    feed.innerHTML = data.map(p => {
+      const time = new Date(p.created_at).toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
+      return '<div class="sledzik-post"><div class="avatar-small">' + p.username.slice(0,2) + '</div><div><b>' + p.username.replace(/</g, '&lt;') + '</b> <small style="color:#888">' + time + '</small><br>' + p.content.replace(/</g, '&lt;') + '<div style="margin-top:4px;"><a onclick="starPost(' + p.id + ', ' + p.stars + ')">⭐ Gwiazdka (' + p.stars + ')</a> · <span>🐟 Śledzik</span></div></div></div>';
+    }).join('');
+  }
+
+  async function addSledzik() {
+    const input = document.getElementById('sledzik-input');
+    const text = input.value.trim();
+    if (!text) return alert('Wpisz treść na Śledzika!');
+    await db.from('sledzik').insert([{ username: currentProfile.username, content: text, stars: 0 }]);
+    input.value = '';
+    await updateEgb(5);
+    loadSledzik();
+  }
+
+  async function starPost(id, currentStars) {
+    await db.from('sledzik').update({ stars: currentStars + 1 }).eq('id', id);
+    loadSledzik();
+  }
+
+  async function searchUsers() {
+    showTab('friends');
+    const q = (document.getElementById('search-user-input').value || document.getElementById('quick-search').value).trim();
+    let query = db.from('profiles').select('*').neq('id', currentUser.id).limit(20);
+    if (q) query = query.ilike('username', '%' + q + '%');
+    const { data } = await query;
+    const res = document.getElementById('search-results');
+    if (!data || data.length === 0) {
+      res.innerHTML = 'Nie znaleziono innych użytkowników. Wyślij link koledze, żeby założył konto!';
+      return;
+    }
+    res.innerHTML = data.map(u => '<div class="list-item" style="background:#fff; padding:6px; border:1px solid #c5d6e6; margin-bottom:4px;"><span>🧑 <b>' + u.username + '</b> (EGB: ' + u.egb + ')</span><button class="btn-green" onclick="addFriend(\'' + u.id + '\', \'' + u.username + '\')">+ Dodaj do znajomych</button></div>').join('');
+  }
+
+  async function addFriend(friendId, friendName) {
+    const { data: existing } = await db.from('friends').select('*').eq('user_id', currentUser.id).eq('friend_id', friendId);
+    if (existing && existing.length > 0) return alert('Macie już siebie w znajomych!');
+    await db.from('friends').insert([{ user_id: currentUser.id, friend_id: friendId }]);
+    alert('Dodano ' + friendName + ' do znajomych!');
+    loadFriends();
+  }
+
+  async function loadFriends() {
+    const { data } = await db.from('friends').select('friend_id, profiles!friends_friend_id_fkey(username)').eq('user_id', currentUser.id);
+    const list = document.getElementById('friends-list');
+    document.getElementById('friends-count').innerText = data ? data.length : 0;
+    if (!data || data.length === 0) {
+      list.innerHTML = 'Brak znajomych. Kliknij Szukaj i Dodaj Znajomych!';
+      return;
+    }
+    list.innerHTML = data.map(f => '<div class="list-item"><span><span class="status-dot">●</span><b>' + f.profiles.username + '</b></span></div>').join('');
+  }
+
+  function buyGift() {
+    if (currentProfile.egb < 30) return alert('Za mało Eurogąbek! Zagraj w Wiejskie Życie.');
+    updateEgb(-30);
+    const gifts = ['🌹', '🧸', '🎂', '🏆', '🍀', '💎'];
+    const span = document.createElement('span'); span.style.fontSize = '28px'; span.innerText = gifts[Math.floor(Math.random() * gifts.length)];
+    document.getElementById('gifts-box').prepend(span);
+    alert('Wysłano prezent za 30 Eurogąbek!');
+  }
+
+  function showTab(tab) {
+    document.getElementById('main-section').style.display = tab === 'main' ? 'block' : 'none';
+    document.getElementById('games-section').style.display = tab === 'games' ? 'block' : 'none';
+    document.getElementById('friends-section').style.display = tab === 'friends' ? 'block' : 'none';
+    if (tab === 'friends') searchUsers();
+  }
+
+  const farmGrid = document.getElementById('farm-grid');
+  for (let i = 0; i < 6; i++) {
+    const plot = document.createElement('div');
+    plot.className = 'farm-plot'; plot.dataset.state = 'empty'; plot.innerText = '🟫';
+    plot.onclick = function() {
+      if (this.dataset.state === 'empty') {
+        this.dataset.state = 'growing'; this.innerText = '🌱';
+        setTimeout(() => { this.dataset.state = 'ready'; this.innerText = '🥕'; }, 1500);
+      } else if (this.dataset.state === 'ready') {
+        this.dataset.state = 'empty'; this.innerText = '🟫'; updateEgb(15);
+      }
+    };
+    farmGrid.appendChild(plot);
+  }
+
+  db.auth.getSession().then(({ data: { session } }) => {
+    if (session) initApp(session.user);
+  });
+</script>
+</body>
+</html>
